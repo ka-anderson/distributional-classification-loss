@@ -1,0 +1,70 @@
+{
+    "seed": 42,
+    "exp_id": "18_5_var+divkde_pathmnist_small",
+    "run_id": "img_size128/size-1/lr4_kl16_bs180_rep8_seed42_scale64_var0.2_stratnn",
+    "epochs": 100,
+    "train_interface": {
+        "classname": "ProbabilisticClassificationTrainInterface",
+        "optimizer": {
+            "type": "Adam",
+            "lr": 0.0001,
+            "betas": [
+                0.9,
+                0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0
+        },
+        "loss_fn": null,
+        "model": {
+            "classname": "CustomResNet",
+            "size": "18",
+            "weights": "DEFAULT",
+            "in_dim": 3,
+            "out_dim": 18,
+            "flatten_out": false,
+            "out_activation": null
+        },
+        "base_version": 3.0,
+        "zero_row_sum": false,
+        "kde_h": 0.5,
+        "mean_scale": 64,
+        "kl_weight": 16,
+        "max_k": 180,
+        "latent_repetitions": 8,
+        "target_std": 0.2,
+        "div_estimation_strategy": "nn",
+        "num_labels": 9
+    },
+    "dataset": {
+        "classname": "DatasetMedMNIST2D",
+        "version": "2",
+        "ds_id": "med_mnist",
+        "batch_size": 180,
+        "num_workers": 0,
+        "pin_memory": true,
+        "train_transform": null,
+        "train_target_transform_with_index": null,
+        "train_set_size": -1,
+        "return_index": false,
+        "dataset_flag": "pathmnist",
+        "train_set_size_per_class": -1
+    },
+    "start_from_epoch": 0,
+    "save_model": false,
+    "save_model_freq": -1,
+    "verbose_mode": false,
+    "use_tboard": true,
+    "lr_scheduler": null,
+    "test_interface": {
+        "classname": "ClassificationTestInterface",
+        "include_training_set": false,
+        "save_best": false,
+        "log_all_accuracies": false,
+        "version": "2"
+    },
+    "eval_freq": 5,
+    "multi_run_logger": "<training.logger.MultiRunLogger object at 0x7f391c222180>",
+    "epoch_progressbar": false,
+    "profile_training": false
+}

@@ -1,0 +1,68 @@
+{
+    "seed": 42,
+    "exp_id": "18_3_var+divkde_bloodmnist_small",
+    "run_id": "size16/lr4_kl1_bs8_rep16_seed42_scale64_var0.2_stratKDEa",
+    "epochs": 5000,
+    "train_interface": {
+        "classname": "RawProbabilisticClassificationTrainInterface",
+        "optimizer": {
+            "type": "Adam",
+            "lr": 0.0001,
+            "betas": [
+                0.9,
+                0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0
+        },
+        "loss_fn": null,
+        "model": {
+            "classname": "CustomResNet",
+            "size": "18",
+            "weights": "DEFAULT",
+            "in_dim": 3,
+            "out_dim": 16,
+            "flatten_out": false,
+            "out_activation": null
+        },
+        "base_version": 3.0,
+        "data": {
+            "classname": "RawDatasetMedMNIST",
+            "ds_id": "med_mnist",
+            "train_set_size": 16,
+            "labels_to_keep": null,
+            "version": 3,
+            "dataset_flag": "bloodmnist",
+            "img_size": 28
+        },
+        "mean_scale": 64,
+        "kl_weight": 1,
+        "max_k": 8,
+        "sampling_seed": 42,
+        "batchsize": 8,
+        "latent_repetitions": 16,
+        "target_std": 0.2,
+        "div_estimation_strategy": "KDEa"
+    },
+    "dataset": null,
+    "start_from_epoch": 0,
+    "gpus": [
+        0
+    ],
+    "debug_distributed": false,
+    "save_model": false,
+    "save_model_freq": -1,
+    "verbose_mode": false,
+    "use_tboard": true,
+    "lr_scheduler": null,
+    "test_interface": {
+        "classname": "ClassificationTestInterface",
+        "include_training_set": false,
+        "save_best": false,
+        "log_all_accuracies": false,
+        "version": "2"
+    },
+    "eval_freq": 10,
+    "multi_run_logger": "<training.logger.MultiRunLogger object at 0x7dea06c43a40>",
+    "epoch_progressbar": false
+}

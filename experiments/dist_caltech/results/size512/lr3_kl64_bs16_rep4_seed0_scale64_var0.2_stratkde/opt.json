@@ -1,0 +1,68 @@
+{
+    "seed": 0,
+    "exp_id": "18_1_var+divkde_caltech_small",
+    "run_id": "size512/lr3_kl64_bs16_rep4_seed0_scale64_var0.2_stratkde",
+    "epochs": 500,
+    "train_interface": {
+        "classname": "ProbabilisticClassificationTrainInterface",
+        "optimizer": {
+            "type": "Adam",
+            "lr": 0.001,
+            "betas": [
+                0.9,
+                0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0
+        },
+        "loss_fn": null,
+        "model": {
+            "classname": "CustomResNet",
+            "size": "18",
+            "weights": "DEFAULT",
+            "in_dim": 3,
+            "out_dim": 512,
+            "flatten_out": false,
+            "out_activation": null
+        },
+        "base_version": 3.0,
+        "zero_row_sum": false,
+        "mean_scale": 64,
+        "kl_weight": 64,
+        "max_k": 16,
+        "latent_repetitions": 4,
+        "target_std": 0.2,
+        "div_estimation_strategy": "kde",
+        "num_labels": 256
+    },
+    "dataset": {
+        "classname": "DatasetCaltech256",
+        "version": "2",
+        "ds_id": "caltech256",
+        "batch_size": 16,
+        "num_workers": 4,
+        "pin_memory": true,
+        "train_transform": null,
+        "train_target_transform_with_index": null,
+        "train_set_size": 512,
+        "return_index": false,
+        "train_ratio": 0.8
+    },
+    "start_from_epoch": 0,
+    "save_model": false,
+    "save_model_freq": -1,
+    "verbose_mode": false,
+    "use_tboard": true,
+    "lr_scheduler": null,
+    "test_interface": {
+        "classname": "ClassificationTestInterface",
+        "include_training_set": false,
+        "save_best": false,
+        "log_all_accuracies": false,
+        "version": "2"
+    },
+    "eval_freq": 5,
+    "multi_run_logger": "<training.logger.MultiRunLogger object at 0x73752975be00>",
+    "epoch_progressbar": false,
+    "profile_training": false
+}

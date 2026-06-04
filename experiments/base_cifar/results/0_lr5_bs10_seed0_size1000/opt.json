@@ -1,0 +1,59 @@
+{
+    "seed": 0,
+    "exp_id": "base_cifar",
+    "run_id": "0_lr5_bs10_seed0_size1000",
+    "epochs": 500,
+    "train_interface": {
+        "classname": "ClassificationTrainInterface",
+        "optimizer": {
+            "type": "Adam",
+            "lr": 1e-05,
+            "betas": [
+                0.9,
+                0.999
+            ],
+            "eps": 1e-08,
+            "weight_decay": 0
+        },
+        "loss_fn": "CrossEntropyLoss()",
+        "model": {
+            "classname": "CustomResNet",
+            "size": "18",
+            "weights": "DEFAULT",
+            "in_dim": 3,
+            "out_dim": 10,
+            "flatten_out": false,
+            "out_activation": null
+        },
+        "base_version": 3.0
+    },
+    "dataset": {
+        "classname": "DatasetCifarClassSubset",
+        "ds_id": "cifar",
+        "batch_size": 10,
+        "num_workers": 2,
+        "pin_memory": true,
+        "train_transform": null,
+        "train_set_size": 1000,
+        "training_data_with_index": false,
+        "labels_to_keep": "range(0, 10)"
+    },
+    "start_from_epoch": 0,
+    "gpus": [
+        0
+    ],
+    "debug_distributed": false,
+    "save_model": false,
+    "save_model_freq": 0,
+    "verbose_mode": false,
+    "use_tboard": true,
+    "lr_scheduler": null,
+    "test_interface": {
+        "classname": "ClassificationTestInterface",
+        "include_training_set": true,
+        "save_best": false
+    },
+    "eval_freq": 10,
+    "multi_run_logger": "<training.logger.MultiRunLogger object at 0x738c80e02d80>",
+    "epoch_progressbar": false
+}
